@@ -4,6 +4,7 @@
 # Adapted from ~/workspace/vps-deploy/deploy.sh (Debian amd64) for OL9 ARM64.
 # Secrets are generated on the server at runtime; links go to /root/sub.txt.
 set -euo pipefail
+export PATH="/usr/local/bin:$PATH"
 
 echo "== [1/7] base packages (dnf) =="
 dnf install -y curl wget git openssl ca-certificates xz tar
@@ -128,7 +129,7 @@ if [ ! -d /opt/kvideo ]; then
 fi
 cd /opt/kvideo
 if [ ! -f .next/standalone/server.js ]; then
-  npm ci --no-audit --no-fund
+  npm install --no-audit --no-fund
   NODE_OPTIONS="--max-old-space-size=4096" npm run build
   cp -r .next/static .next/standalone/.next/static
   cp -r public .next/standalone/public
